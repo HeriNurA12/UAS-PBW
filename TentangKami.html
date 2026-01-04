@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rompok Kayu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="TentangKami.css">
+
+    <style>
+        /* Mengatur agar ikon di kartu putih menjadi besar */
+        .big-logo-icon i {
+            font-size: 8rem; /* Ukuran besar (sekitar 128px) */
+            color: #a67c52;  /* Warna coklat khas Rompok Kayu */
+        }
+        
+        /* Memastikan ikon berada tepat di tengah kartu */
+        .floating-card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-couch"></i> <span>Rompok<br>Kayu</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#">Kategori</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#" class="active">Tentang Kami</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#"><i class="far fa-heart"></i></a>
+            <a href="#"><i class="far fa-user"></i></a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="hero-title">Tentang<br>Kami</h1>
+
+        <div class="annotation annotation-1">
+            <p><strong>"Rompok"</strong> yang berarti "Rumah"<br>dalam bahasa Sunda.</p>
+            <svg class="arrow arrow-1" viewBox="0 0 100 50">
+                <path d="M90,10 Q50,40 10,20" fill="none" stroke="white" stroke-width="2" marker-end="url(#arrowhead)"/>
+            </svg>
+        </div>
+
+        <div class="annotation annotation-2">
+            <svg class="arrow arrow-2" viewBox="0 0 100 50">
+                <path d="M10,10 Q50,40 90,20" fill="none" stroke="white" stroke-width="2"/>
+            </svg>
+            <p><strong>"Kayu"</strong> yang berarti keahlian<br>khusus kami di bidang<br>Furniture kayu.</p>
+        </div>
+
+        <div class="annotation annotation-3">
+            <svg class="arrow arrow-3" viewBox="0 0 100 50">
+                <path d="M10,10 Q50,40 90,10" fill="none" stroke="white" stroke-width="2"/>
+            </svg>
+            <p>Rumah bagi ide dan<br>inspirasi furnitur Anda.</p>
+        </div>
+
+        <div class="floating-card">
+            <div class="big-logo-icon">
+                <i class="fas fa-couch"></i>
+            </div>
+        </div>
+
+        <svg style="display: none;">
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="white" />
+                </marker>
+            </defs>
+        </svg>
+
+    </section>
+
+    <section class="why-choose-section">
+        <div class="left-panel">
+            <div class="brand-top">
+                <h1 class="brand-name">Rompok<br>Kayu</h1>
+                <p class="tagline">Sahabat Furniture Anda</p>
+            </div>
+            <div class="brand-bottom">
+                <h2>Mengapa Memilih<br>Rompok Kayu?</h2>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="content-wrapper">
+                <div class="description">
+                    <p>Kami hadir menjadi mitra Anda dalam menciptakan furniture yang personal dan berkarakter, 100% Kustom Sesuai Keinginan Anda.</p>
+                    <p>Bawa semua inspirasi Anda kepada kami. Kami siap mewujudkannya.</p>
+                </div>
+
+                <div class="image-gallery">
+                    <div class="img-card">
+                        <img src="https://images.unsplash.com/photo-1577140917170-285929fb55b7?q=80&w=1000&auto=format&fit=crop" alt="Meja Kayu">
+                    </div>
+                    <div class="img-card">
+                        <img src="https://images.unsplash.com/photo-1503602642458-2321114458ed?q=80&w=1000&auto=format&fit=crop" alt="Kursi Kayu">
+                    </div>
+                    <div class="img-card">
+                        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=1000&auto=format&fit=crop" alt="Lemari Kayu">
+                    </div>
+                </div>
+
+                <a href="#" class="cta-btn">
+                    <span>Selengkapnya</span>
+                    <i class="fas fa-arrow-right arrow-icon"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="left-panel2">
+            <div class="staggered-gallery">
+                <div class="logo-card card-1">
+                    <img src="Top.png" alt="Logo Top Quality" onerror="this.src='https://placehold.co/200x250/fff/a67c52?text=TOP'">
+                </div>
+                <div class="logo-card card-2">
+                    <img src="terpercaya.png" alt="Logo Terpercaya" onerror="this.src='https://placehold.co/200x250/fff/a67c52?text=TERPERCAYA'">
+                </div>
+                <div class="logo-card card-3">
+                    <img src="terjamin.png" alt="Logo Terjamin" onerror="this.src='https://placehold.co/200x250/fff/a67c52?text=TERJAMIN'">
+                </div>
+            </div>
+
+            <div class="left-footer-text">
+                <p>Hubungi kami untuk konsultasi gratis dan mulailah menciptakan furnitur impian Anda bersama Rompok Kayu.</p>
+            </div>
+        </div>
+
+        <div class="right-panel2">
+            <h2 class="section-title">Apa Layanan Utama<br>Kami?</h2>
+
+            <div class="buttons-container">
+                <a href="#" class="service-btn">Custom Furniture</a>
+                <a href="#" class="service-btn">Konsultasi Online</a>
+                <a href="#" class="service-btn">Fitur Quick Order</a>
+                <a href="#" class="service-btn">Update Tracking Pesanan</a>
+            </div>
+
+            <div class="corner-circle"></div>
+        </div>
+    </section>
+
+    <section class="dev-team-section">
+        <div class="dev-decoration-left"></div>
+        <div class="dev-decoration-right">
+            <span class="dot dot-small"></span>
+            <span class="dot dot-medium"></span>
+            <span class="dot dot-large"></span>
+        </div>
+
+        <h2 class="dev-title">Tim Developer</h2>
+
+        <div class="dev-cards-container">
+            <div class="dev-card pos-low">
+                <div class="dev-img-wrapper">
+                    <img src="aldafa.jpeg" alt="Developer 1">
+                </div>
+            </div>
+            <div class="dev-card pos-mid">
+                <div class="dev-img-wrapper">
+                    <img src="heri.jpeg" alt="Developer 2">
+                </div>
+            </div>
+            <div class="dev-card pos-high">
+                <div class="dev-img-wrapper">
+                    <img src="enjang.jpeg" alt="Developer 3">
+                </div>
+            </div>
+            <div class="dev-card pos-mid">
+                <div class="dev-img-wrapper">
+                    <img src="wawan.jpeg" alt="Developer 4">
+                </div>
+            </div>
+            <div class="dev-card pos-low">
+                <div class="dev-img-wrapper">
+                    <img src="galang.jpg" alt="Developer 5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="rk-footer">
+        
+        <div class="footer-logo-area">
+            <div class="footer-logo-box">
+                <i class="fas fa-couch"></i>
+                <span>Rompok<br>Kayu</span>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Sosial Media</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-facebook-f icon-fb"></i> Facebook <br><span class="sub-text">Rompok Kayu</span></a></li>
+                    <li><a href="#"><i class="fab fa-tiktok icon-tiktok"></i> Tiktok <br><span class="sub-text">Rompok Kayu Official</span></a></li>
+                    <li><a href="#"><i class="fab fa-twitter icon-x"></i> X <br><span class="sub-text">Rompok Kayu</span></a></li>
+                    <li><a href="#"><i class="fab fa-pinterest icon-pin"></i> Pinterest <br><span class="sub-text">Rompok Kayu Indonesia</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Kontak Kami</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-whatsapp icon-wa"></i> Whatsapp <br><span class="sub-text">+62 88297582</span></a></li>
+                    <li><a href="#"><i class="fab fa-telegram-plane icon-tele"></i> Telegram <br><span class="sub-text">+62 88297582</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Pembayaran</h3>
+                <ul class="footer-links">
+                    <li>
+                        <div class="payment-item">
+                            <span class="icon-payment dana">Dana</span>
+                            <div>
+                                <span class="pay-name">Dana</span><br>
+                                <span class="sub-text">A.N Rompok Kayu<br>Rek: +62 89367553</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="payment-item">
+                            <span class="icon-payment bsi">BSI</span>
+                            <div>
+                                <span class="pay-name">Bank BSI</span><br>
+                                <span class="sub-text">A.N Rompok Kayu<br>Rek: 234-2025-678</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Bantuan</h3>
+                <ul class="footer-links simple-list">
+                    <li><a href="#">Tips</a></li>
+                    <li><a href="#">Tutorial</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="TentangKami.js"></script>
+</body>
+</html>

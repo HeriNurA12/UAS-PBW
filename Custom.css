@@ -1,0 +1,446 @@
+/* =========================================
+   1. RESET & VARIABLES
+   ========================================= */
+:root {
+    --cust-brown: #a67c52;     /* Warna Coklat Background */
+    --cust-text-brown: #a67c52;/* Warna Teks Judul Kiri */
+    --cust-sage: #8da399;      /* Warna Tombol Pesan (Hijau Keabuan) */
+    --cust-white: #ffffff;
+    --cust-grey: #888;
+    --cust-error: #ff4d4d;     /* Warna Error Merah */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: var(--cust-white);
+}
+
+/* =========================================
+   2. LAYOUT UTAMA
+   ========================================= */
+.cust-section {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =========================================
+   3. PANEL KIRI (PUTIH)
+   ========================================= */
+.cust-left {
+    width: 40%;
+    background-color: var(--cust-white);
+    position: relative;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Tombol Kembali */
+.cust-back-btn {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background-color: var(--cust-brown);
+    color: var(--cust-white);
+    text-decoration: none;
+    padding: 12px 30px 12px 20px;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: padding-right 0.3s;
+}
+
+.cust-back-btn:hover {
+    padding-right: 40px;
+}
+
+/* Konten Kiri */
+.cust-content-left {
+    padding-left: 10%;
+}
+
+.cust-consult-area {
+    margin-bottom: 2rem;
+}
+
+.cust-consult-area h3 {
+    color: var(--cust-brown);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.cust-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #9c8c74;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.icon-circle:hover {
+    transform: scale(1.1);
+    background-color: var(--cust-brown);
+}
+
+.cust-title {
+    color: var(--cust-text-brown);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* =========================================
+   4. PANEL KANAN (COKLAT - FORM)
+   ========================================= */
+.cust-right {
+    width: 60%;
+    background-color: var(--cust-brown);
+    padding: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cust-white);
+}
+
+.cust-form-wrapper {
+    width: 100%;
+    max-width: 600px;
+}
+
+.cust-form-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.cust-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.align-top {
+    align-items: flex-start;
+}
+
+.cust-label {
+    width: 80px;
+    font-weight: 400;
+    font-size: 1rem;
+    flex-shrink: 0; /* Mencegah label mengecil */
+}
+
+/* --- Input Ukuran --- */
+.cust-inputs-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.input-unit {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.input-unit input {
+    width: 80px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 2px solid transparent; /* Border transparan untuk state normal */
+    outline: none;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+}
+
+/* Validasi Error: Border Merah */
+.size-input.error {
+    border-color: var(--cust-error) !important;
+    background-color: #fff0f0;
+    color: var(--cust-error);
+}
+
+/* --- Radio Button Bahan (Tampilan Kotak) --- */
+.cust-materials {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 40px;
+}
+
+.cust-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.cust-checkbox input {
+    display: none; /* Sembunyikan radio asli */
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    display: inline-block;
+    border-radius: 2px;
+    position: relative;
+    transition: background-color 0.2s;
+}
+
+/* Tanda Centang (Hidden by default) */
+.checkmark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--cust-brown);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: none;
+}
+
+/* Tampilkan centang saat radio terpilih */
+.cust-checkbox input:checked ~ .checkmark::after {
+    display: block;
+}
+
+.cust-checkbox input:checked ~ .checkmark {
+    background-color: #f2f2f2;
+}
+
+/* --- Color Picker Custom --- */
+.cust-color-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.cust-label-inline {
+    font-weight: 500;
+}
+
+.color-picker-wrapper {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+/* Input warna asli (Invisible overlay) */
+#realColorInput {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Tampilan Visual Lingkaran */
+.visual-color-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid white;
+    background-color: #a67c52; /* Warna default */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: transform 0.2s;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.color-picker-wrapper:hover .visual-color-circle {
+    transform: scale(1.1);
+}
+
+.color-hex-code {
+    font-size: 0.8rem;
+    font-family: monospace;
+    opacity: 0.8;
+}
+
+/* --- Dropzone File Upload --- */
+.cust-dropzone {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    color: #ccc;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    border: 2px solid transparent;
+    transition: border-color 0.3s, background-color 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* State saat file di-drag masuk */
+.cust-dropzone.active {
+    border-color: var(--cust-sage);
+    border-style: dashed;
+    background-color: #f4fcf8;
+}
+
+.btn-select-file {
+    background: transparent;
+    border: 1px solid #999;
+    color: #555;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-select-file:hover {
+    background-color: #eee;
+}
+
+.drop-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #bbb;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: #bbb;
+}
+
+.file-input-hidden {
+    display: none; /* Disembunyikan, dipicu lewat JS */
+}
+
+/* Nama file setelah dipilih */
+.file-name-display {
+    font-size: 0.9rem;
+    color: var(--cust-sage);
+    font-weight: 600;
+    margin-top: 10px;
+    word-break: break-all;
+}
+
+/* --- Tombol Submit --- */
+.cust-submit-btn {
+    width: 200px;
+    padding: 12px;
+    background-color: var(--cust-sage);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.cust-submit-btn:hover {
+    background-color: #7a8f82;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. RESPONSIVENESS
+   ========================================= */
+@media (max-width: 900px) {
+    .cust-title { font-size: 2.5rem; }
+    .cust-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 768px) {
+    .cust-section {
+        flex-direction: column;
+    }
+
+    .cust-left, .cust-right {
+        width: 100%;
+        padding: 2rem;
+    }
+
+    .cust-left {
+        min-height: 400px;
+    }
+
+    .cust-back-btn {
+        top: 20px;
+    }
+    
+    .cust-content-left {
+        padding-left: 0;
+        margin-top: 50px;
+        text-align: center;
+    }
+    
+    .cust-consult-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cust-title {
+        font-size: 2.2rem;
+    }
+
+    /* Penyesuaian Form di HP */
+    .cust-row.align-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .cust-materials {
+        margin-right: 0;
+        width: 100%;
+    }
+    
+    .cust-inputs-group {
+        justify-content: space-between;
+    }
+    
+    .input-unit input {
+        width: 70px; /* Sedikit lebih kecil di HP */
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kustomisasi - Rompok Kayu</title>
+    <link rel="stylesheet" href="custom.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <section class="cust-section">
+        
+        <div class="cust-left">
+            <a href="#" class="cust-back-btn">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </a>
+            <div class="cust-content-left">
+                <div class="cust-consult-area">
+                    <h3>Konsultasi</h3>
+                    <div class="cust-icons">
+                        <a href="#" class="icon-circle"><i class="fas fa-phone-alt"></i></a>
+                        <a href="#" class="icon-circle"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <h1 class="cust-title">Kustomisasi<br>Sesuai Dengan<br>Kebutuhan<br>Anda</h1>
+            </div>
+        </div>
+
+        <div class="cust-right">
+            <div class="cust-form-wrapper">
+                <h2 class="cust-form-title">Spesifikasi</h2>
+
+                <form id="customOrderForm">
+                    
+                    <div class="cust-row">
+                        <label class="cust-label">Ukuran</label>
+                        <div class="cust-inputs-group">
+                            <div class="input-unit">
+                                <input type="number" class="size-input" placeholder="Panjang" min="1" required> <span>cm</span>
+                            </div>
+                            <div class="input-unit">
+                                <input type="number" class="size-input" placeholder="Lebar" min="1" required> <span>cm</span>
+                            </div>
+                            <div class="input-unit">
+                                <input type="number" class="size-input" placeholder="Tinggi" min="1" required> <span>cm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cust-row align-top">
+                        <label class="cust-label">Bahan</label>
+                        
+                        <div class="cust-materials">
+                            <label class="cust-checkbox">
+                                <input type="radio" name="material" value="Jati"> 
+                                <span class="checkmark"></span> Jati
+                            </label>
+                            <label class="cust-checkbox">
+                                <input type="radio" name="material" value="Mahoni"> 
+                                <span class="checkmark"></span> Mahoni
+                            </label>
+                            <label class="cust-checkbox">
+                                <input type="radio" name="material" value="Pinus"> 
+                                <span class="checkmark"></span> Pinus
+                            </label>
+                        </div>
+
+                        <div class="cust-color-opt">
+                            <span class="cust-label-inline">Kustom Warna</span>
+                            
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="realColorInput" value="#a67c52">
+                                <div class="visual-color-circle" id="visualColorCircle"></div>
+                            </div>
+                            <span class="color-hex-code" id="colorHexText">#a67c52</span>
+                        </div>
+                    </div>
+
+                    <div class="cust-dropzone" id="dropArea">
+                        <button type="button" class="btn-select-file" id="btnSelectFile">Pilih File</button>
+                        <p class="drop-text" id="dropText">Atau<br>Drop Foto Disini</p>
+                        <i class="fas fa-inbox upload-icon"></i>
+                        <input type="file" class="file-input-hidden" id="fileInput" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="cust-submit-btn">Pesan Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+/* --- Reset & Variabel --- */
+:root {
+    --primary-brown: #a67c52; 
+    --text-dark: #5a4a3a;
+    --bg-header: #fffbf7; 
+    --white: #ffffff;
+    --text-brown: #8b5e3c;     
+    --text-grey: #888888; 
+    --button-brown: #756356;  
+    --dev-bg-color: #ffffff;
+    --footer-bg-color: #756356; /* Coklat tua footer */
+    --accent-brown: #a67c52;    /* Coklat dekorasi */
+    --text-gold: #a67c52;
+    --text-white: #e8e8e8;   
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-header);
+    overflow-x: hidden;
+}
+
+/* --- Header Styling --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: var(--bg-header);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Font style dihapus karena sudah diganti gambar, tapi flex tetap dibutuhkan */
+}
+
+/* BARU: Style untuk Logo Gambar di Header */
+.logo img {
+    height: 50px; /* Tinggi logo header */
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-brown);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    font-weight: 700;
+    color: #8B5E3C; /* Coklat lebih gelap */
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.header-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px; /* Sedikit diperbesar agar proporsional */
+    height: 35px;
+    background-color: #ffffff; /* Warna background ikon */
+    border-radius: 50%;
+    color: var(--primary-brown); /* Ubah warna ikon agar terlihat di background putih */
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: opacity 0.3s, background-color 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Tambah bayangan sedikit */
+}
+
+.header-icons a:hover {
+    background-color: var(--primary-brown);
+    color: var(--white);
+}
+
+/* --- Hero Section Styling --- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 85vh; /* Tinggi menyesuaikan viewport */
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('LB.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Judul Besar "Tentang Kami" */
+.hero-title {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    color: var(--white);
+    font-size: 4rem;
+    font-weight: 700;
+    text-align: right;
+    line-height: 1.1;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Style Umum untuk Teks Overlay */
+.annotation {
+    position: absolute;
+    color: var(--white);
+    font-size: 1rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    max-width: 300px;
+}
+
+.annotation p {
+    margin: 5px 0;
+}
+
+.arrow {
+    width: 60px;
+    height: 40px;
+    display: block;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+}
+
+/* --- Posisi Spesifik Elemen (Mengikuti Gambar) --- */
+
+/* Posisi 1: "Rompok" (Kiri Atas) */
+.annotation-1 {
+    top: 25%;
+    left: 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Teks di kiri panah */
+}
+.annotation-1 .arrow {
+    transform: rotate(180deg) scaleX(-1); /* Membalik panah */
+    margin-right: -20px;
+}
+
+/* Posisi 2: "Kayu" (Tengah) */
+.annotation-2 {
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.annotation-2 .arrow {
+    transform: rotate(-20deg);
+}
+
+/* Posisi 3: "Rumah bagi ide..." (Bawah) */
+.annotation-3 {
+    bottom: 15%;
+    left: 40%;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.annotation-3 .arrow {
+    transform: rotate(10deg);
+    margin-top: 5px;
+}
+
+/* --- Floating White Card (Logo Bawah Kiri) --- */
+.floating-card {
+    position: absolute;
+    bottom: 0; /* Menempel di bawah section hero */
+    left: 10%;
+    width: 250px;
+    height: 300px; /* Dibuat memanjang ke bawah seperti gambar */
+    background-color: var(--white);
+    border-top-left-radius: 150px;
+    border-top-right-radius: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transform: translateY(20%); /* Sedikit turun agar terpotong di bawah */
+}
+
+/* BARU: Style Ikon Besar di Floating Card */
+.big-logo-icon i {
+    font-size: 8rem;  /* Ukuran ikon sangat besar */
+    color: var(--primary-brown);
+    margin-top: -40px; /* Sedikit naik agar pas di tengah lengkungan */
+    filter: drop-shadow(2px 4px 6px rgba(166, 124, 82, 0.2));
+}
+
+/* --- Layout Section Utama --- */
+.why-choose-section {
+    display: flex;
+    min-height: 100vh; /* Mengisi layar penuh */
+    width: 100%;
+}
+
+/* --- Kolom Kiri (Putih) --- */
+.left-panel {
+    width: 40%; /* Mengambil 40% lebar layar */
+    background-color: var(--white);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Memisahkan header atas dan judul bawah */
+    position: relative;
+    border-bottom: 15px solid var(--primary-brown); /* Garis coklat di bawah kiri */
+}
+
+.brand-name {
+    color: var(--text-brown);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    color: var(--text-grey);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.brand-bottom h2 {
+    color: #777; /* Abu-abu agak gelap */
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* --- Kolom Kanan (Coklat) --- */
+.right-panel {
+    width: 60%; /* Mengambil 60% lebar layar */
+    background-color: var(--primary-brown);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+}
+
+.content-wrapper {
+    max-width: 600px;
+    width: 100%;
+}
+
+.description p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* --- Image Gallery (3 Kotak) --- */
+.image-gallery {
+    display: flex;
+    gap: 15px; /* Jarak antar gambar */
+    margin: 2.5rem 0;
+}
+
+.img-card {
+    flex: 1; /* Membagi lebar sama rata */
+    aspect-ratio: 3/4; /* Membuat kotak persegi panjang vertikal */
+    background-color: rgba(255,255,255,0.2);
+    overflow: hidden;
+    /* Efek shadow agar terlihat seperti kartu */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    border: 3px solid rgba(255,255,255,0.3); /* Border tipis transparan */
+}
+
+.img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar mengisi kotak tanpa gepeng */
+    transition: transform 0.3s ease;
+}
+
+.img-card:hover img {
+    transform: scale(1.1); /* Efek zoom saat di-hover */
+}
+
+/* --- Tombol Selengkapnya --- */
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--white);
+    text-decoration: none;
+    padding: 10px 10px 10px 25px; /* Padding kiri lebih besar */
+    border-radius: 50px; /* Bentuk pil */
+    width: 100%;
+    max-width: 300px;
+    color: var(--text-brown);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.arrow-icon {
+    background-color: var(--text-brown);
+    color: var(--white);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+/* --- Service Section --- */
+.services-section {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- PANEL KIRI (COKLAT) --- */
+.left-panel2 {
+    width: 45%; /* Sesuai proporsi gambar */
+    background-color: var(--primary-brown);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+/* Container Gambar Bertangga */
+.staggered-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Jarak antar kotak */
+    margin-bottom: 4rem;
+}
+
+.logo-card {
+    width: 30%; /* Lebar relatif agar responsif */
+    background-color: transparent; /* Warna dasar kotak sebelum gambar dimuat */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.logo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Logika "Tangga" (Staggered Effect) */
+.card-1 { margin-top: 90px; margin-bottom: 0;}
+.card-2 { margin-top: 110px; margin-bottom: 0; }
+.card-3 { margin-top: 150px; margin-bottom: 0; }
+
+/* Efek Hover Halus */
+.logo-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Teks Putih di Bawah */
+.left-footer-text {
+    color: var(--white);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 80%;
+    margin-top: auto; /* Mendorong teks ke bawah */
+    margin-bottom: 2rem;
+}
+
+/* --- PANEL KANAN (PUTIH) --- */
+.right-panel2 {
+    width: 55%;
+    background-color: #fff;
+    padding: 4rem 6rem; /* Padding kiri-kanan lebih besar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.section-title {
+    color: var(--text-brown); /* Coklat Judul */
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    line-height: 1.2;
+}
+
+/* Container Tombol */
+.buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Jarak antar tombol */
+    width: 100%;
+    max-width: 500px;
+}
+
+.service-btn {
+    background-color: var(--button-brown);
+    color: var(--white);
+    text-decoration: none;
+    padding: 18px 30px;
+    border-radius: 50px; /* Membuat bentuk pil */
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* Shadow tombol */
+    transition: all 0.3s ease;
+}
+
+.service-btn:hover {
+    background-color: #5e4e42; /* Warna lebih gelap saat hover */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    transform: translateX(5px);
+}
+
+/* Dekorasi Lingkaran Pojok Kanan Bawah */
+.corner-circle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    background-color: #756356; /* Sama dengan warna tombol */
+    border-top-left-radius: 100%; /* Membuat seperempat lingkaran */
+}
+
+/* --- TIM DEVELOPER --- */
+.dev-team-section {
+    position: relative;
+    padding: 4rem 2rem 6rem 2rem;
+    background-color: var(--dev-bg-color);
+    text-align: center;
+    overflow: hidden; /* Agar dekorasi tidak bocor */
+}
+
+/* Dekorasi Kiri Atas */
+.dev-decoration-left {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 150px;
+    height: 100px;
+    background-color: var(--accent-brown);
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    z-index: 1;
+}
+
+/* Dekorasi Kanan Atas */
+.dev-decoration-right {
+    position: absolute;
+    top: 30px;
+    right: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.dot {
+    background-color: var(--accent-brown);
+    border-radius: 50%;
+    display: block;
+    margin-bottom: 10px;
+}
+.dot-small { width: 15px; height: 15px; margin-right: 40px; }
+.dot-medium { width: 25px; height: 25px; margin-right: 10px; }
+.dot-large { width: 35px; height: 35px; margin-right: 25px; }
+
+/* Judul */
+.dev-title {
+    color: var(--text-gold);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 1px;
+}
+
+/* Container Kartu (Flexbox) */
+.dev-cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+/* Kartu Profil (Bentuk Pill) */
+.dev-card {
+    width: 160px;
+    height: 280px; /* Tinggi Kapsul */
+    border-radius: 100px; /* Membuat bentuk pill sempurna */
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    background-color: #f0f0f0; /* Background abu muda */
+    transition: transform 0.3s ease;
+}
+
+.dev-img-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.dev-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center; /* Fokus ke wajah */
+}
+
+/* --- Logic Posisi Naik Turun (Wave Effect) --- */
+.pos-low { margin-top: 60px; }
+.pos-mid { margin-top: 20px; }
+.pos-high {
+    margin-top: -30px; 
+    transform: scale(1.05); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   SECTION 2: FOOTER
+   ========================================= */
+.rk-footer {
+    background-color: var(--footer-bg-color);
+    color: var(--text-white);
+    padding: 3rem 5% 2rem 5%;
+}
+
+/* Logo di Footer */
+.footer-logo-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.footer-logo-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 0;
+    border: none; /* Menghapus border karena sekarang pakai gambar */
+}
+
+/* BARU: Style untuk Logo Gambar di Footer */
+.footer-logo-box img {
+    height: 70px; /* Ukuran logo footer lebih besar dari header */
+    width: auto;
+    object-fit: contain;
+}
+
+/* Grid Layout Footer */
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Kolom sama rata */
+    gap: 2rem;
+}
+
+.footer-col h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 1.2rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #d1d1d1;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+/* Styling Sub-text (Nama akun / Nomor) */
+.sub-text {
+    font-size: 0.75rem;
+    color: #aaa;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Warna-warni Ikon Sosial Media */
+.icon-fb { color: #1877F2; font-size: 1.2rem; margin-top: 2px; }
+.icon-tiktok { color: #000000; background: white; border-radius: 50%; padding: 2px; font-size: 0.9rem; margin-top: 2px;}
+.icon-x { color: #fff; font-size: 1.1rem; margin-top: 2px;}
+.icon-pin { color: #E60023; font-size: 1.2rem; margin-top: 2px;}
+.icon-wa { color: #25D366; font-size: 1.3rem; margin-top: 2px;}
+.icon-tele { color: #0088cc; font-size: 1.3rem; margin-top: 2px;}
+
+/* Styling Khusus Kolom Pembayaran */
+.payment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #d1d1d1;
+    font-size: 0.85rem;
+}
+
+.icon-payment {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.dana { background-color: #118EEA; color: white; }
+.bsi { background-color: #00A39D; color: white; }
+
+/* Kolom Bantuan (Simple text) */
+.simple-list li {
+    margin-bottom: 0.8rem;
+}
+
+/* --- Responsiveness (Tablet & HP) --- */
+
+@media (max-width: 900px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr; /* Tablet: 2 kolom */
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .annotation {
+        font-size: 0.8rem;
+    }
+    
+    .floating-card {
+        width: 150px;
+        height: 180px;
+        left: 5%;
+    }
+    
+    /* UPDATE: Sesuaikan ukuran ikon besar di HP */
+    .big-logo-icon i { 
+        font-size: 4rem; 
+        margin-top: -20px;
+    }
+    
+    nav { display: none; } /* Perlu hamburger menu untuk mobile */
+
+    .why-choose-section {
+        flex-direction: column;
+    }
+
+    .left-panel, .right-panel {
+        width: 100%;
+        padding: 2.5rem;
+    }
+
+    .left-panel {
+        min-height: 300px;
+        border-bottom: none;
+    }
+    
+    .brand-bottom {
+        margin-top: 3rem;
+    }
+
+    .image-gallery {
+        gap: 10px;
+    }
+
+    .services-section {
+        flex-direction: column;
+    }
+
+    .left-panel2, .right-panel2 {
+        width: 100%;
+        padding: 2rem;
+    }
+
+    .staggered-gallery {
+        gap: 10px;
+    }
+    
+    .card-2 { margin-top: 30px; }
+    .card-3 { margin-top: 60px; }
+
+    .right-panel {
+        padding: 3rem 2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .corner-circle {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dev-cards-container {
+        gap: 10px;
+    }
+    .dev-card {
+        width: 120px;
+        height: 200px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr; /* HP: 1 kolom tumpuk */
+        text-align: left;
+    }
+    
+    .pos-low, .pos-mid, .pos-high {
+        margin-top: 0; /* Hilangkan efek wave di HP agar rapi */
+        transform: none;
+    }
+}
